@@ -1,0 +1,9 @@
+import Shell from '@/components/Shell';
+import LaporanView, { Filter, periode } from '@/components/LaporanView';
+import { requireRole } from '@/lib/auth';
+import { ambilLaporan } from '@/lib/laporan';
+export default async function Page({ searchParams }) {
+  const u = await requireRole('manager');
+  const { dari, sampai } = periode(searchParams);
+  return (<Shell user={u}><h2>Laporan Hotel</h2><Filter dari={dari} sampai={sampai} action="/manager/laporan" /><LaporanView L={await ambilLaporan(dari, sampai)} /></Shell>);
+}
